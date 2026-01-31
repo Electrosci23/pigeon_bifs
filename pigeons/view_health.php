@@ -1,0 +1,90 @@
+<?php require_once('../config.php'); ?>
+
+<?php
+if(isset($_GET['id']) && $_GET['id'] > 0){
+	
+	
+	
+	
+	
+    $qry1 = $conn->query("SELECT d.*, p.*  FROM `health` AS d JOIN `pigeons` AS p ON d.`p_id` = p.`p_id` WHERE d.`h_id` = '{$_GET['id']}'");
+    if($qry1->num_rows > 0){
+        foreach($qry1->fetch_assoc() as $k => $v){
+            $$k=$v;
+        }
+    }else{
+        echo "<script> alert('Unkown Feeding ID.'); location.replace('./?page=pigeons/feeding') </script>";
+        exit;
+    }
+}else{
+    echo "<script> alert('Feeding ID is required.'); location.replace('./?page=pigeons/feeding') </script>";
+    exit;
+}
+?>
+ 
+<style>
+	#uni_modal .modal-footer{
+		display:none
+	}
+	
+
+	
+	.pigeon-img-view {
+        width: 15%;
+        height: 80px;
+        cursor: pointer; /* Set cursor to pointer for clickable effect */
+    }
+    .pigeon-img-view:hover {
+        opacity: 0.7; /* Reduce opacity on hover for visual feedback */
+    }
+
+</style>
+
+
+
+<div class="container-fluid">
+
+	<div class="row"> 
+	<div class="col-md-3">
+	<dl>
+        <dt class="text-muted">Pigeon Code</dt>
+        <dd class="pl-3"><?= isset($p_code) ? $p_code : "" ?></dd>
+		
+		<dt class="text-muted">Remarks</dt>
+        <dd class="pl-3"><?= isset($h_remarks) ? $h_remarks : "" ?></dd>
+		
+
+	    <dt class="text-muted">Date</dt>
+        <dd class="pl-3"><?= isset($h_date) ? date("F j, Y", strtotime($h_date)) : "" ?></dd> 
+	 </dl>
+	</div>	
+	
+	
+	
+	
+	</div>
+	<div class="clear-fix mb-3"></div>
+	<div class="text-right">
+		<button class="btn btn-default bg-gradient-dark btn-sm btn-flat" type="button" data-dismiss="modal"><i class="fa f-times"></i> Close</button>
+	</div>
+	
+
+</div>
+
+<script>
+    const pigeonImgViews = [document.getElementById('pigeon-img-view1'), document.getElementById('pigeon-img-view2'), document.getElementById('pigeon-img-view3'), document.getElementById('pigeon-img-view4')];
+    
+    function updateProdImgView(index) {
+        pigeonImgViews[0].src = pigeonImgViews[index].src;
+    }
+
+    for (let i = 1; i < pigeonImgViews.length; i++) {
+        pigeonImgViews[i].addEventListener('click', () => {
+            updateProdImgView(i);
+        });
+    }
+</script>
+
+
+
+

@@ -1,0 +1,6 @@
+xampp/
+XAMP 7.4.29/
+*.exe
+*.zip
+node_modules/
+vendor/
